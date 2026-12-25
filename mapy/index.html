@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Łupawsko na mapach</title>
-<meta name="description" content="Cztery mapy tego samego miejsca: 1840/41, 1875, 1939 i dziś. Przesuń suwak i zobacz, jak zmieniała się wieś nad Jeziorem Jasień.">
+<meta name="description" content="Pięć map tego samego miejsca: 1837, 1840/41, 1875, 1939 i dziś. Przesuń suwak i zobacz, jak zmieniała się wieś nad Jeziorem Jasień.">
 <link rel="canonical" href="https://historia.lupawsko.com/mapy/">
 <meta property="og:title" content="Łupawsko na mapach, 1840–2026">
 <meta property="og:url" content="https://historia.lupawsko.com/mapy/">
@@ -55,17 +55,20 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;color:#
 li{margin-bottom:8px;max-width:75ch}ul{padding-left:20px;margin:18px 0 0}
 @media(max-width:900px){.stol{grid-template-columns:minmax(0,1fr)}#mapa{height:58vh}aside{max-height:none}}
 </style></head><body>
-<header><h1>Łupawsko na mapach, 1840–2026</h1>
-<p>Cztery mapy leżą jedna na drugiej w tym samym miejscu. Przesuń suwak, a zmieni się rok, nie miejsce. Stuknij punkt, żeby zobaczyć, co tam stało.</p></header>
+<header><h1>Łupawsko na mapach, 1837–2026</h1>
+<p>Pięć map leży jedna na drugiej w tym samym miejscu. Przesuń suwak, a zmieni się rok, nie miejsce. Stuknij punkt, żeby zobaczyć, co tam stało.</p></header>
 <section class="stol" aria-label="Mapa"><div id="mapa"><div id="sw"></div><span class="zn" id="zl" style="left:10px"></span><span class="zn" id="zp" style="right:10px" hidden>dziś</span><button id="zas" aria-label="Zasłona: strzałkami w lewo i w prawo" hidden></button><div class="lupa"><button id="pl" aria-label="Przybliż">+</button><button id="mi" aria-label="Oddal">−</button></div></div>
 <aside id="op" aria-live="polite"></aside></section>
-<div class="lata"><label for="rok" style="position:absolute;clip-path:inset(50%)">Rok mapy</label><input type="range" id="rok" min="0" max="3" step="0.01" value="1"><div class="stop" id="stop"></div><button class="g" id="por" aria-pressed="false">Porównaj z dziś</button><button class="g" id="kk" aria-pressed="false">Ukryj kolej</button></div>
+<div class="lata"><label for="rok" style="position:absolute;clip-path:inset(50%)">Rok mapy</label><input type="range" id="rok" min="0" max="4" step="0.01" value="0"><div class="stop" id="stop"></div><button class="g" id="por" aria-pressed="false">Porównaj z dziś</button><button class="g" id="kk" aria-pressed="false">Ukryj kolej</button></div>
 <section class="p"><h2>Co się zmieniło</h2><div class="zm">
 <p><b>5 zagród</b>stało przy drodze w 1840/41 r. Pięć działek pasuje do opisów z sołtysem i czterema chłopami. Około 1930 r. gmina miała 34 zamieszkane domy.</p>
+<p><b>Wyspy straciły nazwy</b>W 1837 r. sześć wysp miało podpisy: Kowolke, Krczenowe, Dombowe, Worsel, Lupowke i Lupowe. Na mapach z 1875 i 1939 r. nie ma żadnego.</p>
 <p><b>Pola stały się lasem</b>Na rysunku z 1875 r. wieś leży wśród pól. W 1939 r. ten sam teren na zachód i północ to las iglasty.</p>
 <p><b>Kolej, 1902–1945</b>Linia Bytów–Lębork mijała wieś od zachodu, a stacja „Jassener See” stała 1,5 km na północ. Tory rozebrano w 1945 r.</p>
-<p><b>Brzeg został</b>Dzisiejsza linia wody pasuje do wszystkich czterech map. Większej zmiany poziomu jeziora na nich nie widać.</p></div></section>
+<p><b>Brzeg został</b>Dzisiejsza linia wody pasuje do wszystkich pięciu map. Większej zmiany poziomu jeziora na nich nie widać.</p></div></section>
 <section class="p"><h2>Jak dokładne są mapy</h2><ul>
+<li>Mapa z 1837 r. to ręczny rysunek z pomiaru por. v. d. Goltza (Urmesstischblatt 456). Osadzono ją na 14 punktach: wyspach, cyplach, moście i skrzyżowaniu. Przed dociągnięciem do tych punktów odchyłka wynosiła średnio ok. 50 m. Nazwy wysp to nasz odczyt pisma.</li>
+<li>Skan mapy z 1837 r.: Staatsbibliothek zu Berlin, Kart. N 729-456, domena publiczna.</li>
 <li>Mapy z 1939 r. i z 1875 r. osadzono po współrzędnych na ich ramkach. Błąd położenia: 1939 r. ok. 10 m, 1875 r. ok. 50 m, na wyspach więcej.</li>
 <li>Plan z 1840/41 r. to przerys mapy pól z książki „Der Kreis Bütow” (1938). Nie ma skali, więc dopasowano go do brzegu i skrzyżowania. Średnia odchyłka na brzegu: 6 m. Poza wsią plan nic nie pokazuje; jasne tło i jezioro dorysowano z dzisiejszej mapy.</li>
 <li>Mapa „1875” to polskie wydanie z 1927 r. na podkładzie niemieckim z 1875 r. Kolej dodano później.</li>
@@ -78,38 +81,46 @@ li{margin-bottom:8px;max-width:75ch}ul{padding-left:20px;margin:18px 0 0}
 <script>{
 // obraz, który się nie wczytał, próbujemy pobrać jeszcze cztery razy
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||!i.getAttribute('src'))return;const n=+(i.dataset.r||0)+1;if(n>4)return;i.dataset.r=n;setTimeout(()=>{i.loading='eager';i.src=i.getAttribute('src').split('?')[0]+'?r='+n},n*700)},true);
-const $=i=>document.getElementById(i),E=['1840/41','1875','1939','dziś'],F=['m1840','m1875','m1939','m2026'],
-EO=[['Pięć zagród nad jeziorem','Najstarszy znany plan wsi. Pięć działek z zagrodami leży po stronie lądu, dojścia prowadzą do wody. Reszty okolicy plan nie pokazuje.'],
+const $=i=>document.getElementById(i),E=['1837','1840/41','1875','1939','dziś'],F=['m1837','m1840','m1875','m1939','m2026'],
+EO=[['Wyspy miały nazwy','Rękopiśmienna, kolorowa mapa pruskich wojskowych. Jezioro nazywa się tu Lupowsker See, a sześć wysp ma własne nazwy. Na późniejszych mapach wyspy są już bezimienne. Wieś to kilka zabudowań w zielonej plamie ogrodów.'],
+['Pięć zagród nad jeziorem','Najstarszy znany plan samej wsi. Pięć działek z zagrodami leży po stronie lądu, dojścia prowadzą do wody. Reszty okolicy plan nie pokazuje.'],
 ['Lupowske wśród pól','Zwarty rząd zagród przy drodze, dwie grupy budynków nad brzegiem na północnym wschodzie. Las rośnie tylko w kępach.'],
 ['Grünenwalde w lesie','Od 29 grudnia 1937 r. wieś nosi nową nazwę. Zabudowa jest gęstsza, nad wodą stoi schronisko, a dawne pola porasta młody las.'],
-['Łupawsko dziś','Droga, skrzyżowanie i brzeg są w tych samych miejscach co przed 180 laty.']],
+['Łupawsko dziś','Droga, skrzyżowanie i brzeg są w tych samych miejscach co w 1837 r.']],
 // x,y w % mapy; od–do = numery map
-P=[...[[29,58.12],[30.4,55.62],[31.32,54.5],[32.82,53.99],[34.19,53.31]].map((k,i)=>({n:'Zagroda '+(i+1),l:i+1,x:k[0],y:k[1],a:0,b:0,t:'Jedna z pięciu zagród na planie z 1840/41 r. Budynki stoją wokół podwórza, za nimi ciągnie się działka w stronę pól. Która należała do sołtysa, plan nie mówi.'})),
-{n:'Skrzyżowanie',x:28.82,y:59.29,a:0,b:3,t:'Drogi schodzą się w tym samym punkcie na wszystkich mapach od 1840/41 r. To najstarszy uchwytny punkt wsi.'},
-{n:'Stacja Jassener See',st:1,x:33.38,y:19.34,a:1,b:3,t:'Stała przy torze, 1,5 km na północ od wsi, na końcu drogi z Jasienia przez most. Linia Bytów–Lębork ruszyła w całości 1 września 1902 r. Dziennie jeździły trzy pary pociągów, a 55 km pokonywały w nieco ponad trzy i pół godziny. Po 1945 r. stacja figurowała w wykazach jako „Jasień Pomorski”, choć żaden pociąg już się tu nie zatrzymał.'},
-{n:'Linia Bytów–Lębork',st:1,x:16.25,y:62.6,a:1,b:3,t:'Tor biegł ok. 0,5 km na zachód od wsi. Działał 43 lata. W 1945 r. szyny zdjęła Armia Czerwona i kolej już nie wróciła. Czerwona linia to przebieg odczytany z mapy z 1939 r.; zgadza się z dawną trasą na mapie dzisiejszej.'},
-{n:'Most',x:64.25,y:16.45,a:1,b:3,t:'Przesmyk między północną i południową częścią jeziora. Kalendarz na 1933 r. pisze o moście drewnianym, niedawno odnowionym. Kiedy powstał pierwszy, nie wiadomo.'},
-{n:'Zagrody nad brzegiem',x:46,y:42.37,a:1,b:2,t:'Osobna grupa zagród ok. 0,9 km od wsi. W 1939 r. podpisana „zu Grünenwalde”, czyli „należy do Grünenwalde”.'},
-{n:'Wapiennik',x:71.75,y:13.82,a:1,b:1,t:'Mapa z lat 20. lub 30. XX w. podpisuje tu „Kalkofen”, piec do wypalania wapna. Wypalano kredę wydobywaną z dna jeziora.'},
-{n:'Schronisko młodzieżowe',x:31.52,y:66.11,a:2,b:2,t:'Na mapie skrót „Jg.Hb.”, Jugendherberge. Stanęło nad samą wodą krótko przed 1933 r. Latem przyjeżdżały tu całe klasy z okolicznych miast.'},
-{n:'Cmentarz ewangelicki',x:21.03,y:72.7,a:2,b:3,t:'Pierwszy raz na mapie z pomiaru w 1939 r. Dziś jest w gminnej ewidencji zabytków, a układ mogił i stare drzewa chroni plan miejscowy.'},
-{n:'Herrmannshof',x:15.5,y:44.74,a:2,b:2,t:'Osada za torem, 1 km od wsi. Jest na mapie z 1939 r., na starszych jej nie ma.'},
-{n:'Wyspa kormoranów',x:52.88,y:59.02,a:2,b:3,t:'Pod nazwą Kormoranen-Insel występuje w filmie z 1928 r. i w kalendarzu na 1933 r. Że to ta sama wyspa co dzisiejsza, jest prawdopodobne, nie pewne.'},
-{n:'Przystań ekajaki.pl',x:32.9,y:64.26,a:3,b:3,t:'Około 100 m od miejsca dawnego schroniska.',f:'dzis-r-start'},
-{n:'Wrak kutra',x:58.43,y:42.58,a:3,b:3,t:'Pamiątka z czasów ośrodków wypoczynkowych. Skąd się tu wziął, opowiadają dwie różne relacje.'}],
+P=[...[[29,58.12],[30.4,55.62],[31.32,54.5],[32.82,53.99],[34.19,53.31]].map((k,i)=>({n:'Zagroda '+(i+1),l:i+1,x:k[0],y:k[1],a:1,b:1,t:'Jedna z pięciu zagród na planie z 1840/41 r. Budynki stoją wokół podwórza, za nimi ciągnie się działka w stronę pól. Która należała do sołtysa, plan nie mówi.'})),
+{n:'Kowolke',x:67.95,y:3.48,a:0,b:0,t:'Tak mapa z 1837 r. podpisuje dzisiejszą Pierwszą wyspę, tuż na północ od mostu.'},
+{n:'Krczenowe',x:56.98,y:44.31,a:0,b:0,t:'Dzisiejsza Wyspa z kutrem. Na mapie z 1837 r. ma na południu wąski ogon zakończony kępą. Odczyt pierwszych liter nazwy nie jest pewny.'},
+{n:'Dombowe',x:52.93,y:59.15,a:0,b:0,t:'Dzisiejsza Wyspa kormoranów. Nazwa brzmi jak „Dębowa”, a na wyspie do dziś rosną trzy pomnikowe dęby. To nasze skojarzenie, nie zapis ze źródła.'},
+{n:'Worsel',x:49.27,y:68.39,a:0,b:0,t:'Dzisiejsza Wyspa z ogonem.'},
+{n:'Lupowke i Lupowe',x:34.83,y:80.20,a:0,b:0,t:'W 1837 r. dwie osobne wyspy: mniejsza Lupowke i większa Lupowe. Na mapie z 1875 r. to już jedna wyspa z wąską szyją, dzisiejsza Wyspa owcza.'},
+{n:'Wyspa bez nazwy',x:58.78,y:77.79,a:0,b:0,t:'Dzisiejsza Szósta wyspa. Mapa z 1837 r. pokazuje ją, ale nie podpisuje.'},
+{n:'Dwie chaty na półwyspie',x:69.00,y:14.47,a:0,b:0,t:'Mapa podpisuje je „Schmudekaten” i „Pomeranzenkaten”. Obok zaznaczono doły, z których brano margiel.'},
+{n:'Skrzyżowanie',x:28.82,y:59.29,a:0,b:4,t:'Drogi schodzą się w tym samym punkcie na wszystkich mapach od 1837 r. To najstarszy uchwytny punkt wsi.'},
+{n:'Stacja Jassener See',st:1,x:33.38,y:19.34,a:2,b:4,t:'Stała przy torze, 1,5 km na północ od wsi, na końcu drogi z Jasienia przez most. Linia Bytów–Lębork ruszyła w całości 1 września 1902 r. Dziennie jeździły trzy pary pociągów, a 55 km pokonywały w nieco ponad trzy i pół godziny. Po 1945 r. stacja figurowała w wykazach jako „Jasień Pomorski”, choć żaden pociąg już się tu nie zatrzymał.'},
+{n:'Linia Bytów–Lębork',st:1,x:16.25,y:62.6,a:2,b:4,t:'Tor biegł ok. 0,5 km na zachód od wsi. Działał 43 lata. W 1945 r. szyny zdjęła Armia Czerwona i kolej już nie wróciła. Czerwona linia to przebieg odczytany z mapy z 1939 r.; zgadza się z dawną trasą na mapie dzisiejszej.'},
+{n:'Most',x:64.25,y:16.45,a:0,b:4,t:'Przesmyk między północną i południową częścią jeziora. Kalendarz na 1933 r. pisze o moście drewnianym, niedawno odnowionym. Przeprawę drogą przez przesmyk pokazuje już mapa z 1837 r.'},
+{n:'Zagrody nad brzegiem',x:46,y:42.37,a:2,b:3,t:'Osobna grupa zagród ok. 0,9 km od wsi. W 1939 r. podpisana „zu Grünenwalde”, czyli „należy do Grünenwalde”.'},
+{n:'Wapiennik',x:71.75,y:13.82,a:2,b:2,t:'Mapa z lat 20. lub 30. XX w. podpisuje tu „Kalkofen”, piec do wypalania wapna. Wypalano kredę wydobywaną z dna jeziora.'},
+{n:'Schronisko młodzieżowe',x:31.52,y:66.11,a:3,b:3,t:'Na mapie skrót „Jg.Hb.”, Jugendherberge. Stanęło nad samą wodą krótko przed 1933 r. Latem przyjeżdżały tu całe klasy z okolicznych miast.'},
+{n:'Cmentarz ewangelicki',x:21.03,y:72.7,a:3,b:4,t:'Pierwszy raz na mapie z pomiaru w 1939 r. Dziś jest w gminnej ewidencji zabytków, a układ mogił i stare drzewa chroni plan miejscowy.'},
+{n:'Herrmannshof',x:15.5,y:44.74,a:3,b:3,t:'Osada za torem, 1 km od wsi. Jest na mapie z 1939 r., na starszych jej nie ma.'},
+{n:'Wyspa kormoranów',x:52.88,y:59.02,a:3,b:4,t:'Pod nazwą Kormoranen-Insel występuje w filmie z 1928 r. i w kalendarzu na 1933 r. Że to ta sama wyspa co dzisiejsza, jest prawdopodobne, nie pewne.'},
+{n:'Przystań ekajaki.pl',x:32.9,y:64.26,a:4,b:4,t:'Około 100 m od miejsca dawnego schroniska.',f:'dzis-r-start'},
+{n:'Wrak kutra',x:58.43,y:42.58,a:4,b:4,t:'Pamiątka z czasów ośrodków wypoczynkowych. Skąd się tu wziął, opowiadają dwie różne relacje.'}],
 A={'dzis-r-start':['Przystań w Łupawsku','','Fot. ekajaki.pl'],'dzis-r-most':['Most na przesmyku','','Fot. ekajaki.pl'],'dzis-w4-1':['Wyspa kormoranów','','Fot. ekajaki.pl']};
 const im=(k,c='')=>`<img src="img/${k}.webp" alt="${A[k][0].replace(/"/g,'')}" data-f="${k}" loading="lazy" ${c}>`,sm=k=>`<small>${A[k][2]}</small>`;
 document.addEventListener('click',e=>{const k=e.target.dataset?.f;if(k&&A[k]){$('di').src=`img/${k}.webp`;$('di').alt=A[k][0];$('dt').innerHTML=`<b>${A[k][0]}.</b> ${A[k][1]} ${A[k][2]}.`;$('dg').showModal()}});
 const M=$('mapa'),S=$('sw'),BW=1200,BH=1140;S.style.width=BW+'px';S.style.height=BH+'px';
 S.innerHTML=F.map((f,i)=>`<img src="img/${f}.webp" alt="Mapa: ${E[i]}" id="w${i}">`).join('')+`<svg id="kol" viewBox="0 0 4000 3800" aria-hidden="true"><path d="M1639 0C1636 24 1628 100 1618 144C1608 188 1598 221 1581 264C1564 307 1541 355 1514 400C1487 445 1452 488 1418 536C1384 584 1350 637 1310 685C1270 733 1221 776 1178 824C1135 872 1093 924 1050 976C1007 1028 957 1091 922 1136C887 1181 866 1211 842 1248C818 1285 795 1323 778 1360C761 1397 750 1432 738 1472C726 1512 715 1555 706 1600C697 1645 690 1694 685 1744C680 1794 683 1794 677 1900C671 2006 656 2252 648 2380C640 2508 635 2556 628 2668C621 2780 613 2951 606 3052C599 3153 593 3215 587 3276C581 3337 580 3367 571 3420C562 3473 550 3545 531 3596C512 3647 478 3690 459 3724C440 3758 426 3787 419 3800"/><path d="M1639 0C1636 24 1628 100 1618 144C1608 188 1598 221 1581 264C1564 307 1541 355 1514 400C1487 445 1452 488 1418 536C1384 584 1350 637 1310 685C1270 733 1221 776 1178 824C1135 872 1093 924 1050 976C1007 1028 957 1091 922 1136C887 1181 866 1211 842 1248C818 1285 795 1323 778 1360C761 1397 750 1432 738 1472C726 1512 715 1555 706 1600C697 1645 690 1694 685 1744C680 1794 683 1794 677 1900C671 2006 656 2252 648 2380C640 2508 635 2556 628 2668C621 2780 613 2951 606 3052C599 3153 593 3215 587 3276C581 3337 580 3367 571 3420C562 3473 550 3545 531 3596C512 3647 478 3690 459 3724C440 3758 426 3787 419 3800"/></svg>`+P.map((p,i)=>`<button class="pk${p.st?' s':p.ph?' f':p.l?' l':''}" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.n}" aria-pressed="false"><i>${p.l||''}</i>${p.l?'':`<b>${p.n}</b>`}</button>`).join('');
 $('stop').innerHTML=E.map((e,i)=>`<button data-e="${i}">${e}</button>`).join('');
-let kolej=true,k=1,tx=0,ty=0,rok=1,wyb=-1,por=false,zx=.5;const pk=[...S.querySelectorAll('.pk')];
+let kolej=true,k=1,tx=0,ty=0,rok=0,wyb=-1,por=false,zx=.5;const pk=[...S.querySelectorAll('.pk')];
 function uloz(){const w=M.clientWidth,h=M.clientHeight,mn=Math.max(w/BW,h/BH);k=Math.min(6,Math.max(mn,k));tx=Math.min(0,Math.max(w-BW*k,tx));ty=Math.min(0,Math.max(h-BH*k,ty));S.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;pk.forEach(b=>b.style.transform=`scale(${1/k})`);M.classList.toggle('dal',k<.95);zaslona()}
-function zaslona(){const o=$('w3');if(por){const l=(M.clientWidth*zx-tx)/k;o.style.clipPath=`inset(0 0 0 ${l}px)`;$('zas').style.left=zx*100+'%'}else o.style.clipPath=''}
-function epoka(){return Math.round(por?Math.min(rok,2):rok)}
-function rysuj(){const r=por?Math.min(rok,2):rok,e=epoka();F.forEach((f,i)=>{const o=$('w'+i);o.style.opacity=por&&i==3?1:i==0?1:Math.max(0,Math.min(1,r-i+1))});
+function zaslona(){const o=$('w4');if(por){const l=(M.clientWidth*zx-tx)/k;o.style.clipPath=`inset(0 0 0 ${l}px)`;$('zas').style.left=zx*100+'%'}else o.style.clipPath=''}
+function epoka(){return Math.round(por?Math.min(rok,3):rok)}
+function rysuj(){const r=por?Math.min(rok,3):rok,e=epoka();F.forEach((f,i)=>{const o=$('w'+i);o.style.opacity=por&&i==4?1:i==0?1:Math.max(0,Math.min(1,r-i+1))});
  $('zl').textContent=E[e];$('zp').hidden=$('zas').hidden=!por;[...$('stop').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==e));$('rok').setAttribute('aria-valuetext',E[e]);
- $('kol').style.display=kolej&&e?'':'none';$('kol').classList.toggle('dawna',e==3);pk.forEach((b,i)=>{b.hidden=e<P[i].a||e>P[i].b||(P[i].st&&!kolej);b.setAttribute('aria-pressed',i==wyb)});if(wyb>=0&&pk[wyb].hidden)wyb=-1;opis(e);zaslona()}
+ $('kol').style.display=kolej&&e>1?'':'none';$('kol').classList.toggle('dawna',e==4);pk.forEach((b,i)=>{b.hidden=e<P[i].a||e>P[i].b||(P[i].st&&!kolej);b.setAttribute('aria-pressed',i==wyb)});if(wyb>=0&&pk[wyb].hidden)wyb=-1;opis(e);zaslona()}
 let ost='';function opis(e){const z=wyb+'|'+e;if(z==ost)return;ost=z;const p=P[wyb];$('op').innerHTML=p?`<h3>${p.n}</h3><p>${p.t}</p>${p.f?im(p.f)+sm(p.f):''}<button class="g" id="wr">Wróć do opisu mapy</button>`:`<h3>${EO[e][0]}</h3><p>${EO[e][1]}</p><small>Na tej mapie: ${P.filter(q=>e>=q.a&&e<=q.b).length} punktów. Przeciągaj palcem albo myszą, przybliżaj przyciskami.</small>`;const w=$('wr');if(w)w.onclick=()=>{wyb=-1;rysuj()}}
 function zoom(f,x=M.clientWidth/2,y=M.clientHeight/2){const s=k;k*=f;const mn=Math.max(M.clientWidth/BW,M.clientHeight/BH);k=Math.min(6,Math.max(mn,k));tx=x-(x-tx)*k/s;ty=y-(y-ty)*k/s;uloz()}
 function idz(X,Y,s){k=s;tx=M.clientWidth/2-BW*X/100*k;ty=M.clientHeight/2-BH*Y/100*k;uloz()}
@@ -122,8 +133,8 @@ pk.forEach(b=>b.addEventListener('click',e=>{if(e.detail==0)wybierz(+b.dataset.i
 M.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=M.getBoundingClientRect();zoom(Math.exp(-e.deltaY/500),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 $('pl').onclick=()=>zoom(1.5);$('mi').onclick=()=>zoom(1/1.5);
 $('rok').oninput=e=>{rok=+e.target.value;rysuj()};$('rok').onchange=()=>{rok=Math.round(rok);$('rok').value=rok;rysuj()};
-$('stop').onclick=e=>{const v=e.target.dataset.e;if(v!=null){if(v==3&&por)przel();rok=+v;$('rok').value=v;if(v==0&&k<1.6)idz(31.5,57,M.clientWidth<600?1.7:2);rysuj()}};
-function przel(){por=!por;if(por&&rok>2){rok=2;$('rok').value=2}$('rok').max=por?2:3;$('stop').lastChild.hidden=false;$('por').setAttribute('aria-pressed',por);$('por').textContent=por?'Zamknij porównanie':'Porównaj z dziś';rysuj()}
+$('stop').onclick=e=>{const v=e.target.dataset.e;if(v!=null){if(v==4&&por)przel();rok=+v;$('rok').value=v;if(v==1&&k<1.6)idz(31.5,57,M.clientWidth<600?1.7:2);rysuj()}};
+function przel(){por=!por;if(por&&rok>3){rok=3;$('rok').value=3}$('rok').max=por?3:4;$('stop').lastChild.hidden=false;$('por').setAttribute('aria-pressed',por);$('por').textContent=por?'Zamknij porównanie':'Porównaj z dziś';rysuj()}
 $('por').onclick=przel;$('kk').onclick=()=>{kolej=!kolej;$('kk').textContent=kolej?'Ukryj kolej':'Pokaż kolej';rysuj()};
 $('zas').addEventListener('pointerdown',e=>{e.stopPropagation();$('zas').setPointerCapture(e.pointerId)});
 $('zas').addEventListener('pointermove',e=>{if(!$('zas').hasPointerCapture(e.pointerId))return;const r=M.getBoundingClientRect();zx=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));zaslona()});
