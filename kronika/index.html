@@ -55,15 +55,17 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;color:#
 li{margin-bottom:8px;max-width:75ch}ul{padding-left:20px;margin:18px 0 0}
 @media(max-width:900px){.stol{grid-template-columns:minmax(0,1fr)}#mapa{height:58vh}aside{max-height:none}}
 
+:root{--bok:max(5vw,16px,calc((100vw - 1280px)/2))}
+.p,.lata{padding-left:var(--bok);padding-right:var(--bok)}
 html{scroll-padding-top:64px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 [hidden]{display:none!important}
 .tyt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(74vh,680px);background:var(--atr)}
-.tyt>div{padding:clamp(28px,5vw,72px) max(4vw,16px) clamp(28px,5vw,72px) max(5vw,16px);display:grid;gap:20px;align-content:center}
+.tyt>div{padding:clamp(28px,5vw,72px) max(4vw,16px) clamp(28px,5vw,72px) var(--bok);display:grid;gap:20px;align-content:center}
 .tyt h1{font-size:clamp(40px,6vw,76px)}.tyt p{font-size:20px;color:var(--cichy)}
 .tyt img{width:100%;height:100%;max-height:min(74vh,680px);object-fit:cover;object-position:45% 52%;display:block}
 .ma{display:flex;flex-wrap:wrap;gap:10px}
 a.g{display:inline-flex;align-items:center;text-decoration:none;margin:0;font-size:17px;line-height:1.2}
-.men{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:var(--atr);padding:0 max(calc(5vw - 10px),6px);border-top:1px solid #ffffff22}
+.men{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:var(--atr);padding:0 calc(var(--bok) - 10px);border-top:1px solid #ffffff22}
 .men a{flex:none;padding:0 10px;line-height:48px;text-decoration:none;font-weight:600;font-size:16px}.men a:hover{text-decoration:underline 2px var(--akc);text-underline-offset:6px}
 .dwa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:44px clamp(30px,6vw,90px)}
 .dwa p,.dwa ul,.t p,.t ul,.t ol{margin-top:14px}
@@ -79,9 +81,9 @@ ul.lud{list-style:none;padding:0;margin-top:20px}
 .spis b{font:700 20px/1.15 "Old Standard TT",Georgia,serif}.spis span{font-size:15px;color:#55517f}
 article{border-top:4px solid var(--atr);margin-top:clamp(40px,5vw,72px);padding-top:18px}
 article h2{font-size:clamp(30px,4.4vw,50px)}article h2 span{display:block;font-size:.56em;font-weight:400;color:#a83217;margin-top:8px}
-.w{margin-top:26px}.w.zf{display:grid;grid-template-columns:minmax(0,66ch) minmax(240px,1fr);gap:26px clamp(28px,5vw,72px);align-items:start}
+.w{margin-top:26px}.w.zf{display:grid;grid-template-columns:minmax(0,62ch) minmax(240px,1fr);gap:26px clamp(28px,5vw,72px);align-items:start}
 .t h3{font-size:27px;margin-top:6px}.t p,.t li{max-width:66ch}.t>:first-child{margin-top:0}
-.f{display:grid;gap:22px}.f figure{margin:0}.f img{max-height:460px;object-fit:cover}.f figcaption,.alb figcaption{font-size:16px;line-height:1.45}
+.f{display:grid;gap:22px}.f figure{margin:0}.f img{width:auto;height:auto;max-width:100%;max-height:640px}.f figcaption,.alb figcaption{font-size:16px;line-height:1.45}
 .pap a,.dwa p a,footer a{text-underline-offset:3px}
 blockquote{margin:18px 0 0;font:400 21px/1.45 "Old Standard TT",Georgia,serif;max-width:60ch;padding-left:22px;border-left:1px solid currentColor}
 table{border-collapse:collapse;margin-top:16px;width:100%;max-width:74ch;font-size:16px}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid #1d1b4533}.lk th,.lk td{border-color:#ffffff33}.lk table{max-width:none}
