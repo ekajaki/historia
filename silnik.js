@@ -93,6 +93,7 @@
       var h = el('h2', '', tw(w.tytul)); h.id = w.id + '-t'; t.appendChild(h);
       t.appendChild(el('p', 'zajawka', tw(w.zajawka)));
       (w.akapity || []).forEach(function (a) { t.appendChild(el('p', '', tw(a))); });
+      var zl = (window.ZLACZE || {})[w.id]; if (zl) dodajZlacze(t, zl);
       t.appendChild(el('div', 'przejrz', '<span class="etykieta">Dlaczego tak widać</span>' + tw(w.przejrzystosc_opis || '')));
       var pole = el('div', 'pole');
       K.znaleziska.filter(function (z) { return z.warstwa === w.id; }).forEach(function (z, i) {
@@ -114,6 +115,27 @@
       s.appendChild(t); main.appendChild(s); sekcje.push({ w: w, el: s });
     });
     przestawPola();
+  }
+  // zdjęcia z epoki i przejścia do kroniki oraz mapy w tym samym czasie (dane: zlacze.js, składa ../calosc/zbuduj.py)
+  function dodajZlacze(t, zl) {
+    if (zl.foto.length) {
+      var f = el('div', 'fotki');
+      zl.foto.forEach(function (z) {
+        var b = el('button', 'fotka', '<img src="' + z.plik + '" width="' + z.w + '" height="' + z.h + '" alt="" loading="lazy"><span>' + tw(z.tytul) + '</span>');
+        b.type = 'button'; b.style.flex = (z.w / z.h).toFixed(3) + ' 1 ' + Math.round(z.w / z.h * 118) + 'px';
+        b.addEventListener('click', function () {
+          $('foto-img').src = z.plik; $('foto-img').alt = z.tytul;
+          $('foto-opis').innerHTML = '<b>' + tw(z.tytul) + '</b> ' + tw(z.opis) + ' <small>' + tw(z.zrodlo) + '</small>';
+          $('foto').showModal();
+        });
+        f.appendChild(b);
+      });
+      t.appendChild(f);
+    }
+    if (zl.uwaga) t.appendChild(el('p', 'fotki-uwaga', tw(zl.uwaga)));
+    var p = el('p', 'przejscia');
+    zl.linki.forEach(function (l) { var a = el('a', '', tw(l[1])); a.href = l[0]; p.appendChild(a); });
+    t.appendChild(p);
   }
   // na szerokim ekranie pole znalezisk stoi obok tekstu; na węższym między akapitami a faktami
   function przestawPola() {
@@ -505,6 +527,9 @@
     dopasuj();
     window.addEventListener('resize', dopasuj);
     window.addEventListener('load', przelicz);
+    // wejście z kroniki prosto na wybraną głębokość: warstwy powstają skryptem, więc przewijamy sami
+    window.addEventListener('load', function () { var c = location.hash.length > 1 && $(location.hash.slice(1)); if (c) c.scrollIntoView({ behavior: 'instant' }); });
+    $('foto').addEventListener('click', function (e) { if (e.target === $('foto')) $('foto').close(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(przelicz);
     window.addEventListener('pointermove', function (e) { wskaznik.x = e.clientX / W; wskaznik.y = e.clientY / H; }, { passive: true });
     if (BEZ_RUCHU) { window.addEventListener('scroll', function () { requestAnimationFrame(klatka); }, { passive: true }); }
