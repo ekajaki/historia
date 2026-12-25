@@ -74,6 +74,8 @@ li{margin-bottom:8px;max-width:75ch}ul{padding-left:20px;margin:18px 0 0}
 <section class="p" style="background:var(--gl)"><p>Całą opowieść o wsi i jeziorze znajdziesz w <a href="https://historia.lupawsko.com/">Głębi czasu</a>, a dzisiejsze jezioro na <a href="https://jasien.lupawsko.com/">mapie z rejsem kajakiem</a>.</p></section>
 <dialog id="dg"><img id="di" alt=""><p id="dt"></p><form method="dialog"><button class="g">Zamknij</button></form></dialog>
 <script>{
+// obraz, który się nie wczytał, próbujemy pobrać jeszcze cztery razy
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||!i.getAttribute('src'))return;const n=+(i.dataset.r||0)+1;if(n>4)return;i.dataset.r=n;setTimeout(()=>{i.loading='eager';i.src=i.getAttribute('src').split('?')[0]+'?r='+n},n*700)},true);
 const $=i=>document.getElementById(i),E=['1840/41','1875','1939','dziś'],F=['m1840','m1875','m1939','m2026'],
 EO=[['Pięć zagród nad jeziorem','Najstarszy znany plan wsi. Pięć działek z zagrodami leży po stronie lądu, dojścia prowadzą do wody. Reszty okolicy plan nie pokazuje.'],
 ['Lupowske wśród pól','Zwarty rząd zagród przy drodze, dwie grupy budynków nad brzegiem na północnym wschodzie. Las rośnie tylko w kępach.'],
