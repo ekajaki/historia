@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Łupawsko na mapach</title>
+<meta name="description" content="Cztery mapy tego samego miejsca: 1840/41, 1875, 1939 i dziś. Przesuń suwak i zobacz, jak zmieniała się wieś nad Jeziorem Jasień.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="kroje/kroje.css">
+<style>
+:root{color-scheme:dark;--bg:#2f2d66;--gl:#242250;--ink:#f3efe2;--cichy:#c9c5e4;--pap:#f1ead6;--atr:#1d1b45;--akc:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:23px}
+p{margin:0;max-width:66ch}a{color:inherit}
+header,.p{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+header{display:grid;gap:10px;padding-bottom:18px}header p{color:var(--cichy)}
+.stol{display:grid;grid-template-columns:minmax(0,1fr) 340px;background:var(--gl)}
+#mapa{position:relative;overflow:hidden;height:min(76vh,760px);background:var(--pap);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#mapa:active{cursor:grabbing}
+#sw{position:absolute;left:0;top:0;transform-origin:0 0}
+#sw img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#dz{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pk{font-family:inherit;position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.pk i{width:17px;height:17px;border-radius:50%;background:#c4301c;border:3px solid #fff;box-shadow:0 1px 5px #0008}
+.pk.f i{border-radius:3px}
+.pk b{position:absolute;left:35px;top:10px;white-space:nowrap;font-size:14px;line-height:22px;padding:0 7px;border-radius:3px;background:var(--atr);color:#fff;font-weight:600;pointer-events:none}
+.pk[aria-pressed=true] i{background:#ffd23e;border-color:var(--atr);width:23px;height:23px}
+#mapa .pk.l i{width:23px;height:23px;font:600 13px/17px "Source Sans 3",sans-serif;color:#fff;text-align:center}#mapa .pk.l[aria-pressed=true] i{color:#1d1b45}
+#mapa.dal .pk:not([aria-pressed=true]) b{display:none}
+#zas{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;border:0;background:linear-gradient(90deg,transparent 20px,#c4301c 20px,#c4301c 24px,transparent 24px);padding:0}
+#zas::after{content:"◂ ▸";position:absolute;left:0;top:50%;width:44px;line-height:44px;border-radius:50%;background:#c4301c;color:#fff;font-size:13px}
+.zn{position:absolute;top:10px;padding:2px 10px;border-radius:3px;background:var(--atr);color:#fff;font-weight:600;font-size:15px;pointer-events:none}
+[hidden]{display:none!important}
+.lupa{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
+.lupa button,.g{min-width:44px;min-height:44px;border:0;border-radius:4px;background:var(--atr);color:#fff;font:600 24px/1 "Source Sans 3",sans-serif;cursor:pointer}
+aside{padding:24px;display:grid;gap:14px;align-content:start;overflow:auto;max-height:min(76vh,760px)}
+aside img{width:100%;border-radius:3px;display:block;cursor:zoom-in}aside small,figcaption small{color:var(--cichy);font-size:14px;display:block}
+.lata{background:var(--gl);padding:12px max(5vw,16px) 22px;display:grid;gap:4px}
+.lata input[type=range]{width:100%;height:44px;accent-color:var(--akc);margin:0}
+.stop{display:flex;justify-content:space-between;gap:4px}
+.stop button{border:0;background:none;color:var(--cichy);font:700 clamp(18px,2.6vw,25px)/1 "Old Standard TT",serif;min-height:44px;cursor:pointer;padding:0 4px}
+.stop button[aria-pressed=true]{color:#fff;text-decoration:underline 3px var(--akc);text-underline-offset:7px}
+.g{padding:0 16px;font-size:16px;background:var(--pap);color:var(--atr);justify-self:start;margin-top:8px}.g[aria-pressed=true]{background:var(--akc)}
+:focus-visible{outline:3px solid #ffd23e;outline-offset:2px}
+.pary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 26px;margin-top:26px}
+.para{display:grid;gap:10px;align-content:start}.para div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.para img{width:100%;height:clamp(150px,24vw,250px);object-fit:cover;border-radius:3px;cursor:zoom-in;display:block}
+.pap{background:var(--pap);color:var(--atr)}.pap small{color:#55517f}
+.alb{columns:3 290px;column-gap:26px;margin-top:26px}
+figure{margin:0 0 30px;break-inside:avoid}figure img{width:100%;display:block;border-radius:3px;cursor:zoom-in}figcaption{padding-top:9px}figcaption b{font:700 20px/1.15 "Old Standard TT",serif;display:block}
+.zm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 30px;margin-top:22px}.zm b{font:700 30px/1.1 "Old Standard TT",serif;display:block;color:#fff}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh;color:#fff}dialog::backdrop{background:#100f2cee}dialog img{max-width:96vw;max-height:80vh;display:block;margin:auto}dialog p{padding:10px 4px;margin:auto}dialog .g{margin:0}
+li{margin-bottom:8px;max-width:75ch}ul{padding-left:20px;margin:18px 0 0}
+@media(max-width:900px){.stol{grid-template-columns:minmax(0,1fr)}#mapa{height:58vh}aside{max-height:none}}
+</style></head><body>
+<header><h1>Łupawsko na mapach, 1840–2026</h1>
+<p>Cztery mapy leżą jedna na drugiej w tym samym miejscu. Przesuń suwak, a zmieni się rok, nie miejsce. Stuknij punkt, żeby zobaczyć, co tam stało.</p></header>
+<section class="stol" aria-label="Mapa"><div id="mapa"><div id="sw"></div><span class="zn" id="zl" style="left:10px"></span><span class="zn" id="zp" style="right:10px" hidden>dziś</span><button id="zas" aria-label="Zasłona: strzałkami w lewo i w prawo" hidden></button><div class="lupa"><button id="pl" aria-label="Przybliż">+</button><button id="mi" aria-label="Oddal">−</button></div></div>
+<aside id="op" aria-live="polite"></aside></section>
+<div class="lata"><label for="rok" style="position:absolute;clip-path:inset(50%)">Rok mapy</label><input type="range" id="rok" min="0" max="3" step="0.01" value="1"><div class="stop" id="stop"></div><button class="g" id="por" aria-pressed="false">Porównaj z dziś</button></div>
+<section class="p"><h2>Co się zmieniło</h2><div class="zm">
+<p><b>5 zagród</b>stało przy drodze w 1840/41 r. Pięć działek pasuje do opisów z sołtysem i czterema chłopami. Około 1930 r. gmina miała 34 zamieszkane domy.</p>
+<p><b>Pola stały się lasem</b>Na rysunku z 1875 r. wieś leży wśród pól. W 1939 r. ten sam teren na zachód i północ to las iglasty.</p>
+<p><b>Kolej od 1902 r.</b>Stacja „Jassener See” stanęła 1,5 km na północ od wsi. Na mapie z 1875 r. tor dorysowano później.</p>
+<p><b>Brzeg został</b>Dzisiejsza linia wody pasuje do wszystkich czterech map. Większej zmiany poziomu jeziora na nich nie widać.</p></div></section>
+<section class="p"><h2>Jak dokładne są mapy</h2><ul>
+<li>Mapy z 1939 r. i z 1875 r. osadzono po współrzędnych na ich ramkach. Błąd położenia: 1939 r. ok. 10 m, 1875 r. ok. 50 m, na wyspach więcej.</li>
+<li>Plan z 1840/41 r. to przerys mapy pól z książki „Der Kreis Bütow” (1938). Nie ma skali, więc dopasowano go do brzegu i skrzyżowania. Średnia odchyłka na brzegu: 6 m. Poza wsią plan nic nie pokazuje; jasne tło i jezioro dorysowano z dzisiejszej mapy.</li>
+<li>Mapa „1875” to polskie wydanie z 1927 r. na podkładzie niemieckim z 1875 r. Kolej dodano później.</li>
+<li>Mapa „1939” to wydanie tymczasowe z pomiaru tego samego roku. Wieś nazywała się wtedy Grünenwalde.</li>
+<li>Mapa dzisiejsza: ekajaki.pl, 2026, brzeg z danych GUGiK.</li>
+<li>Skany map z 1875 i 1939 r.: Archiwum Map Zachodniej Polski, przez archive.org.</li><li>Wersja próbna.</li></ul></section>
+<section class="p" style="background:var(--gl)"><p>Całą opowieść o wsi i jeziorze znajdziesz w <a href="https://historia.lupawsko.com/">Głębi czasu</a>, a dzisiejsze jezioro na <a href="https://jasien.lupawsko.com/">mapie z rejsem kajakiem</a>.</p></section>
+<dialog id="dg"><img id="di" alt=""><p id="dt"></p><form method="dialog"><button class="g">Zamknij</button></form></dialog>
+<script>{
+const $=i=>document.getElementById(i),E=['1840/41','1875','1939','dziś'],F=['m1840','m1875','m1939','m2026'],
+EO=[['Pięć zagród nad jeziorem','Najstarszy znany plan wsi. Pięć działek z zagrodami leży po stronie lądu, dojścia prowadzą do wody. Reszty okolicy plan nie pokazuje.'],
+['Lupowske wśród pól','Zwarty rząd zagród przy drodze, dwie grupy budynków nad brzegiem na północnym wschodzie. Las rośnie tylko w kępach.'],
+['Grünenwalde w lesie','Od 29 grudnia 1937 r. wieś nosi nową nazwę. Zabudowa jest gęstsza, nad wodą stoi schronisko, a dawne pola porasta młody las.'],
+['Łupawsko dziś','Droga, skrzyżowanie i brzeg są w tych samych miejscach co przed 180 laty.']],
+// x,y w % mapy; od–do = numery map
+P=[...[[29,58.12],[30.4,55.62],[31.32,54.5],[32.82,53.99],[34.19,53.31]].map((k,i)=>({n:'Zagroda '+(i+1),l:i+1,x:k[0],y:k[1],a:0,b:0,t:'Jedna z pięciu zagród na planie z 1840/41 r. Budynki stoją wokół podwórza, za nimi ciągnie się działka w stronę pól. Która należała do sołtysa, plan nie mówi.'})),
+{n:'Skrzyżowanie',x:28.82,y:59.29,a:0,b:3,t:'Drogi schodzą się w tym samym punkcie na wszystkich mapach od 1840/41 r. To najstarszy uchwytny punkt wsi.'},
+{n:'Stacja Jassener See',x:34.88,y:19.08,a:1,b:2,t:'Stacja linii Bytów–Lębork, otwartej w 1902 r. Pociąg całą trasę, 55 km, jechał nieco ponad trzy i pół godziny.'},
+{n:'Most',x:64.25,y:16.45,a:1,b:3,t:'Przesmyk między północną i południową częścią jeziora. Kalendarz na 1933 r. pisze o moście drewnianym, niedawno odnowionym. Kiedy powstał pierwszy, nie wiadomo.'},
+{n:'Zagrody nad brzegiem',x:46,y:42.37,a:1,b:2,t:'Osobna grupa zagród ok. 0,9 km od wsi. W 1939 r. podpisana „zu Grünenwalde”, czyli „należy do Grünenwalde”.'},
+{n:'Wapiennik',x:71.75,y:13.82,a:1,b:1,t:'Mapa z lat 20. lub 30. XX w. podpisuje tu „Kalkofen”, piec do wypalania wapna. Wypalano kredę wydobywaną z dna jeziora.'},
+{n:'Schronisko młodzieżowe',x:31.52,y:66.11,a:2,b:2,t:'Na mapie skrót „Jg.Hb.”, Jugendherberge. Stanęło nad samą wodą krótko przed 1933 r. Latem przyjeżdżały tu całe klasy z okolicznych miast.'},
+{n:'Cmentarz ewangelicki',x:21.03,y:72.7,a:2,b:3,t:'Pierwszy raz na mapie z pomiaru w 1939 r. Dziś jest w gminnej ewidencji zabytków, a układ mogił i stare drzewa chroni plan miejscowy.'},
+{n:'Herrmannshof',x:15.5,y:44.74,a:2,b:2,t:'Osada za torem, 1 km od wsi. Jest na mapie z 1939 r., na starszych jej nie ma.'},
+{n:'Wyspa kormoranów',x:52.88,y:59.02,a:2,b:3,t:'Pod nazwą Kormoranen-Insel występuje w filmie z 1928 r. i w kalendarzu na 1933 r. Że to ta sama wyspa co dzisiejsza, jest prawdopodobne, nie pewne.'},
+{n:'Przystań ekajaki.pl',x:32.9,y:64.26,a:3,b:3,t:'Około 100 m od miejsca dawnego schroniska.',f:'dzis-r-start'},
+{n:'Wrak kutra',x:58.43,y:42.58,a:3,b:3,t:'Pamiątka z czasów ośrodków wypoczynkowych. Skąd się tu wziął, opowiadają dwie różne relacje.'}],
+A={'dzis-r-start':['Przystań w Łupawsku','','Fot. ekajaki.pl'],'dzis-r-most':['Most na przesmyku','','Fot. ekajaki.pl'],'dzis-w4-1':['Wyspa kormoranów','','Fot. ekajaki.pl']};
+const im=(k,c='')=>`<img src="img/${k}.webp" alt="${A[k][0].replace(/"/g,'')}" data-f="${k}" loading="lazy" ${c}>`,sm=k=>`<small>${A[k][2]}</small>`;
+document.addEventListener('click',e=>{const k=e.target.dataset?.f;if(k&&A[k]){$('di').src=`img/${k}.webp`;$('di').alt=A[k][0];$('dt').innerHTML=`<b>${A[k][0]}.</b> ${A[k][1]} ${A[k][2]}.`;$('dg').showModal()}});
+const M=$('mapa'),S=$('sw'),BW=1200,BH=1140;S.style.width=BW+'px';S.style.height=BH+'px';
+S.innerHTML=F.map((f,i)=>`<img src="img/${f}.webp" alt="Mapa: ${E[i]}" id="w${i}">`).join('')+P.map((p,i)=>`<button class="pk${p.ph?' f':p.l?' l':''}" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.n}" aria-pressed="false"><i>${p.l||''}</i>${p.l?'':`<b>${p.n}</b>`}</button>`).join('');
+$('stop').innerHTML=E.map((e,i)=>`<button data-e="${i}">${e}</button>`).join('');
+let k=1,tx=0,ty=0,rok=1,wyb=-1,por=false,zx=.5;const pk=[...S.querySelectorAll('.pk')];
+function uloz(){const w=M.clientWidth,h=M.clientHeight,mn=Math.max(w/BW,h/BH);k=Math.min(6,Math.max(mn,k));tx=Math.min(0,Math.max(w-BW*k,tx));ty=Math.min(0,Math.max(h-BH*k,ty));S.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;pk.forEach(b=>b.style.transform=`scale(${1/k})`);M.classList.toggle('dal',k<1.25);zaslona()}
+function zaslona(){const o=$('w3');if(por){const l=(M.clientWidth*zx-tx)/k;o.style.clipPath=`inset(0 0 0 ${l}px)`;$('zas').style.left=zx*100+'%'}else o.style.clipPath=''}
+function epoka(){return Math.round(por?Math.min(rok,2):rok)}
+function rysuj(){const r=por?Math.min(rok,2):rok,e=epoka();F.forEach((f,i)=>{const o=$('w'+i);o.style.opacity=por&&i==3?1:i==0?1:Math.max(0,Math.min(1,r-i+1))});
+ $('zl').textContent=E[e];$('zp').hidden=$('zas').hidden=!por;[...$('stop').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==e));$('rok').setAttribute('aria-valuetext',E[e]);
+ pk.forEach((b,i)=>{b.hidden=e<P[i].a||e>P[i].b;b.setAttribute('aria-pressed',i==wyb)});if(wyb>=0&&pk[wyb].hidden)wyb=-1;opis(e);zaslona()}
+let ost='';function opis(e){const z=wyb+'|'+e;if(z==ost)return;ost=z;const p=P[wyb];$('op').innerHTML=p?`<h3>${p.n}</h3><p>${p.t}</p>${p.f?im(p.f)+sm(p.f):''}<button class="g" id="wr">Wróć do opisu mapy</button>`:`<h3>${EO[e][0]}</h3><p>${EO[e][1]}</p><small>Na tej mapie: ${P.filter(q=>e>=q.a&&e<=q.b).length} punktów. Przeciągaj palcem albo myszą, przybliżaj przyciskami.</small>`;const w=$('wr');if(w)w.onclick=()=>{wyb=-1;rysuj()}}
+function zoom(f,x=M.clientWidth/2,y=M.clientHeight/2){const s=k;k*=f;const mn=Math.max(M.clientWidth/BW,M.clientHeight/BH);k=Math.min(6,Math.max(mn,k));tx=x-(x-tx)*k/s;ty=y-(y-ty)*k/s;uloz()}
+function idz(X,Y,s){k=s;tx=M.clientWidth/2-BW*X/100*k;ty=M.clientHeight/2-BH*Y/100*k;uloz()}
+const pt=new Map;let ruch=0,cel=null;
+M.addEventListener('pointerdown',e=>{if(e.target.closest('.lupa,#zas'))return;pt.set(e.pointerId,[e.clientX,e.clientY]);ruch=0;cel=e.target.closest('.pk');try{M.setPointerCapture(e.pointerId)}catch(_){}});
+M.addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];ruch+=Math.abs(dx)+Math.abs(dy);if(pt.size==2){const o=[...pt].find(q=>q[0]!=e.pointerId)[1],r=M.getBoundingClientRect(),d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);tx+=dx/2;ty+=dy/2;zoom(d1/(d0||1),(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top)}else{tx+=dx;ty+=dy;uloz()}pt.set(e.pointerId,[e.clientX,e.clientY])});
+const kon=e=>{if(pt.delete(e.pointerId)&&e.type=='pointerup'&&ruch<8&&cel&&!pt.size)wybierz(+cel.dataset.i);cel=null};M.addEventListener('pointerup',kon);M.addEventListener('pointercancel',kon);
+function wybierz(i){wyb=wyb==i?-1:i;rysuj()}
+pk.forEach(b=>b.addEventListener('click',e=>{if(e.detail==0)wybierz(+b.dataset.i)}));
+M.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=M.getBoundingClientRect();zoom(Math.exp(-e.deltaY/500),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('pl').onclick=()=>zoom(1.5);$('mi').onclick=()=>zoom(1/1.5);
+$('rok').oninput=e=>{rok=+e.target.value;rysuj()};$('rok').onchange=()=>{rok=Math.round(rok);$('rok').value=rok;rysuj()};
+$('stop').onclick=e=>{const v=e.target.dataset.e;if(v!=null){if(v==3&&por)przel();rok=+v;$('rok').value=v;rysuj()}};
+function przel(){por=!por;if(por&&rok>2){rok=2;$('rok').value=2}$('rok').max=por?2:3;$('stop').lastChild.hidden=false;$('por').setAttribute('aria-pressed',por);$('por').textContent=por?'Zamknij porównanie':'Porównaj z dziś';rysuj()}
+$('por').onclick=przel;
+$('zas').addEventListener('pointerdown',e=>{e.stopPropagation();$('zas').setPointerCapture(e.pointerId)});
+$('zas').addEventListener('pointermove',e=>{if(!$('zas').hasPointerCapture(e.pointerId))return;const r=M.getBoundingClientRect();zx=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));zaslona()});
+$('zas').addEventListener('keydown',e=>{const d={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(d){zx=Math.min(.97,Math.max(.03,zx+d));zaslona();e.preventDefault()}});
+const ro=new ResizeObserver(uloz);ro.observe(M);idz(36,58,M.clientWidth<600?1.5:1.9);rysuj();
+}</script></body></html>
