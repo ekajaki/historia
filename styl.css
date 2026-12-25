@@ -215,6 +215,8 @@ a { color: inherit; }
 .luki li::before { content: "?"; position: absolute; left: 0; font-family: var(--przyrzad); color: var(--niewiadomo); }
 .na-koniec { display: flex; flex-wrap: wrap; gap: 12px; }
 .pion { display: none; }
+.nad-woda { margin-top: 2.6rem; max-width: 62ch; }
+.nad-woda a { color: var(--lampa); font-weight: 500; text-underline-offset: .2em; display: inline-block; padding: .55em 0; margin: -.55em 0; }
 .stopka { margin-top: 2.4rem; font-size: .88rem; color: var(--kosc-przygasla); max-width: 62ch; }
 
 /* ---------- wąskie ekrany ---------- */
