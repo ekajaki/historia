@@ -18,14 +18,15 @@ header{display:grid;gap:10px;padding-bottom:18px}header p{color:var(--cichy)}
 #mapa:active{cursor:grabbing}
 #sw{position:absolute;left:0;top:0;transform-origin:0 0}
 #sw img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#dz{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#kol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#kol path{fill:none;vector-effect:non-scaling-stroke;stroke:#c4301c;stroke-width:8}#kol path+path{stroke:#fff;stroke-width:4;stroke-dasharray:12 12}#kol.dawna path{stroke-dasharray:12 8;stroke-width:6}#kol.dawna path+path{stroke:none}
+.pk.s i{border-radius:2px;width:20px;height:20px;background:#1d1b45;border-color:#fff}
 .pk{font-family:inherit;position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .pk i{width:17px;height:17px;border-radius:50%;background:#c4301c;border:3px solid #fff;box-shadow:0 1px 5px #0008}
 .pk.f i{border-radius:3px}
 .pk b{position:absolute;left:35px;top:10px;white-space:nowrap;font-size:14px;line-height:22px;padding:0 7px;border-radius:3px;background:var(--atr);color:#fff;font-weight:600;pointer-events:none}
 .pk[aria-pressed=true] i{background:#ffd23e;border-color:var(--atr);width:23px;height:23px}
 #mapa .pk.l i{width:23px;height:23px;font:600 13px/17px "Source Sans 3",sans-serif;color:#fff;text-align:center}#mapa .pk.l[aria-pressed=true] i{color:#1d1b45}
-#mapa.dal .pk:not([aria-pressed=true]) b{display:none}
+#mapa.dal .pk:not([aria-pressed=true]):not(.s) b{display:none}
 #zas{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;border:0;background:linear-gradient(90deg,transparent 20px,#c4301c 20px,#c4301c 24px,transparent 24px);padding:0}
 #zas::after{content:"◂ ▸";position:absolute;left:0;top:50%;width:44px;line-height:44px;border-radius:50%;background:#c4301c;color:#fff;font-size:13px}
 .zn{position:absolute;top:10px;padding:2px 10px;border-radius:3px;background:var(--atr);color:#fff;font-weight:600;font-size:15px;pointer-events:none}
@@ -34,12 +35,12 @@ header{display:grid;gap:10px;padding-bottom:18px}header p{color:var(--cichy)}
 .lupa button,.g{min-width:44px;min-height:44px;border:0;border-radius:4px;background:var(--atr);color:#fff;font:600 24px/1 "Source Sans 3",sans-serif;cursor:pointer}
 aside{padding:24px;display:grid;gap:14px;align-content:start;overflow:auto;max-height:min(76vh,760px)}
 aside img{width:100%;border-radius:3px;display:block;cursor:zoom-in}aside small,figcaption small{color:var(--cichy);font-size:14px;display:block}
-.lata{background:var(--gl);padding:12px max(5vw,16px) 22px;display:grid;gap:4px}
+.lata{background:var(--gl);padding:12px max(5vw,16px) 22px}
 .lata input[type=range]{width:100%;height:44px;accent-color:var(--akc);margin:0}
 .stop{display:flex;justify-content:space-between;gap:4px}
 .stop button{border:0;background:none;color:var(--cichy);font:700 clamp(18px,2.6vw,25px)/1 "Old Standard TT",serif;min-height:44px;cursor:pointer;padding:0 4px}
 .stop button[aria-pressed=true]{color:#fff;text-decoration:underline 3px var(--akc);text-underline-offset:7px}
-.g{padding:0 16px;font-size:16px;background:var(--pap);color:var(--atr);justify-self:start;margin-top:8px}.g[aria-pressed=true]{background:var(--akc)}
+.g{padding:0 16px;font-size:16px;background:var(--pap);color:var(--atr);margin-top:8px;margin-right:8px}.g[aria-pressed=true]{background:var(--akc)}
 :focus-visible{outline:3px solid #ffd23e;outline-offset:2px}
 .pary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 26px;margin-top:26px}
 .para{display:grid;gap:10px;align-content:start}.para div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -56,17 +57,18 @@ li{margin-bottom:8px;max-width:75ch}ul{padding-left:20px;margin:18px 0 0}
 <p>Cztery mapy leżą jedna na drugiej w tym samym miejscu. Przesuń suwak, a zmieni się rok, nie miejsce. Stuknij punkt, żeby zobaczyć, co tam stało.</p></header>
 <section class="stol" aria-label="Mapa"><div id="mapa"><div id="sw"></div><span class="zn" id="zl" style="left:10px"></span><span class="zn" id="zp" style="right:10px" hidden>dziś</span><button id="zas" aria-label="Zasłona: strzałkami w lewo i w prawo" hidden></button><div class="lupa"><button id="pl" aria-label="Przybliż">+</button><button id="mi" aria-label="Oddal">−</button></div></div>
 <aside id="op" aria-live="polite"></aside></section>
-<div class="lata"><label for="rok" style="position:absolute;clip-path:inset(50%)">Rok mapy</label><input type="range" id="rok" min="0" max="3" step="0.01" value="1"><div class="stop" id="stop"></div><button class="g" id="por" aria-pressed="false">Porównaj z dziś</button></div>
+<div class="lata"><label for="rok" style="position:absolute;clip-path:inset(50%)">Rok mapy</label><input type="range" id="rok" min="0" max="3" step="0.01" value="1"><div class="stop" id="stop"></div><button class="g" id="por" aria-pressed="false">Porównaj z dziś</button><button class="g" id="kk" aria-pressed="false">Ukryj kolej</button></div>
 <section class="p"><h2>Co się zmieniło</h2><div class="zm">
 <p><b>5 zagród</b>stało przy drodze w 1840/41 r. Pięć działek pasuje do opisów z sołtysem i czterema chłopami. Około 1930 r. gmina miała 34 zamieszkane domy.</p>
 <p><b>Pola stały się lasem</b>Na rysunku z 1875 r. wieś leży wśród pól. W 1939 r. ten sam teren na zachód i północ to las iglasty.</p>
-<p><b>Kolej od 1902 r.</b>Stacja „Jassener See” stanęła 1,5 km na północ od wsi. Na mapie z 1875 r. tor dorysowano później.</p>
+<p><b>Kolej, 1902–1945</b>Linia Bytów–Lębork mijała wieś od zachodu, a stacja „Jassener See” stała 1,5 km na północ. Tory rozebrano w 1945 r.</p>
 <p><b>Brzeg został</b>Dzisiejsza linia wody pasuje do wszystkich czterech map. Większej zmiany poziomu jeziora na nich nie widać.</p></div></section>
 <section class="p"><h2>Jak dokładne są mapy</h2><ul>
 <li>Mapy z 1939 r. i z 1875 r. osadzono po współrzędnych na ich ramkach. Błąd położenia: 1939 r. ok. 10 m, 1875 r. ok. 50 m, na wyspach więcej.</li>
 <li>Plan z 1840/41 r. to przerys mapy pól z książki „Der Kreis Bütow” (1938). Nie ma skali, więc dopasowano go do brzegu i skrzyżowania. Średnia odchyłka na brzegu: 6 m. Poza wsią plan nic nie pokazuje; jasne tło i jezioro dorysowano z dzisiejszej mapy.</li>
 <li>Mapa „1875” to polskie wydanie z 1927 r. na podkładzie niemieckim z 1875 r. Kolej dodano później.</li>
 <li>Mapa „1939” to wydanie tymczasowe z pomiaru tego samego roku. Wieś nazywała się wtedy Grünenwalde.</li>
+<li>Skany map oczyszczono z plam, stempli i pożółkłego tła. Kolor wody i czerwoną linię kolei dodaliśmy; rysunku map nie zmienialiśmy. Kolej na mapie „1875” leży nieco obok toru narysowanego na arkuszu, bo ta mapa jest mniej dokładna.</li>
 <li>Mapa dzisiejsza: ekajaki.pl, 2026, brzeg z danych GUGiK.</li>
 <li>Skany map z 1875 i 1939 r.: Archiwum Map Zachodniej Polski, przez archive.org.</li><li>Wersja próbna.</li></ul></section>
 <section class="p" style="background:var(--gl)"><p>Całą opowieść o wsi i jeziorze znajdziesz w <a href="https://historia.lupawsko.com/">Głębi czasu</a>, a dzisiejsze jezioro na <a href="https://jasien.lupawsko.com/">mapie z rejsem kajakiem</a>.</p></section>
@@ -80,7 +82,8 @@ EO=[['Pięć zagród nad jeziorem','Najstarszy znany plan wsi. Pięć działek z
 // x,y w % mapy; od–do = numery map
 P=[...[[29,58.12],[30.4,55.62],[31.32,54.5],[32.82,53.99],[34.19,53.31]].map((k,i)=>({n:'Zagroda '+(i+1),l:i+1,x:k[0],y:k[1],a:0,b:0,t:'Jedna z pięciu zagród na planie z 1840/41 r. Budynki stoją wokół podwórza, za nimi ciągnie się działka w stronę pól. Która należała do sołtysa, plan nie mówi.'})),
 {n:'Skrzyżowanie',x:28.82,y:59.29,a:0,b:3,t:'Drogi schodzą się w tym samym punkcie na wszystkich mapach od 1840/41 r. To najstarszy uchwytny punkt wsi.'},
-{n:'Stacja Jassener See',x:34.88,y:19.08,a:1,b:2,t:'Stacja linii Bytów–Lębork, otwartej w 1902 r. Pociąg całą trasę, 55 km, jechał nieco ponad trzy i pół godziny.'},
+{n:'Stacja Jassener See',st:1,x:33.38,y:19.34,a:1,b:3,t:'Stała przy torze, 1,5 km na północ od wsi, na końcu drogi z Jasienia przez most. Linia Bytów–Lębork ruszyła w całości 1 września 1902 r. Dziennie jeździły trzy pary pociągów, a 55 km pokonywały w nieco ponad trzy i pół godziny. Po 1945 r. stacja figurowała w wykazach jako „Jasień Pomorski”, choć żaden pociąg już się tu nie zatrzymał.'},
+{n:'Linia Bytów–Lębork',st:1,x:16.25,y:62.6,a:1,b:3,t:'Tor biegł ok. 0,5 km na zachód od wsi. Działał 43 lata. W 1945 r. szyny zdjęła Armia Czerwona i kolej już nie wróciła. Czerwona linia to przebieg odczytany z mapy z 1939 r.; zgadza się z dawną trasą na mapie dzisiejszej.'},
 {n:'Most',x:64.25,y:16.45,a:1,b:3,t:'Przesmyk między północną i południową częścią jeziora. Kalendarz na 1933 r. pisze o moście drewnianym, niedawno odnowionym. Kiedy powstał pierwszy, nie wiadomo.'},
 {n:'Zagrody nad brzegiem',x:46,y:42.37,a:1,b:2,t:'Osobna grupa zagród ok. 0,9 km od wsi. W 1939 r. podpisana „zu Grünenwalde”, czyli „należy do Grünenwalde”.'},
 {n:'Wapiennik',x:71.75,y:13.82,a:1,b:1,t:'Mapa z lat 20. lub 30. XX w. podpisuje tu „Kalkofen”, piec do wypalania wapna. Wypalano kredę wydobywaną z dna jeziora.'},
@@ -94,15 +97,15 @@ A={'dzis-r-start':['Przystań w Łupawsku','','Fot. ekajaki.pl'],'dzis-r-most':[
 const im=(k,c='')=>`<img src="img/${k}.webp" alt="${A[k][0].replace(/"/g,'')}" data-f="${k}" loading="lazy" ${c}>`,sm=k=>`<small>${A[k][2]}</small>`;
 document.addEventListener('click',e=>{const k=e.target.dataset?.f;if(k&&A[k]){$('di').src=`img/${k}.webp`;$('di').alt=A[k][0];$('dt').innerHTML=`<b>${A[k][0]}.</b> ${A[k][1]} ${A[k][2]}.`;$('dg').showModal()}});
 const M=$('mapa'),S=$('sw'),BW=1200,BH=1140;S.style.width=BW+'px';S.style.height=BH+'px';
-S.innerHTML=F.map((f,i)=>`<img src="img/${f}.webp" alt="Mapa: ${E[i]}" id="w${i}">`).join('')+P.map((p,i)=>`<button class="pk${p.ph?' f':p.l?' l':''}" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.n}" aria-pressed="false"><i>${p.l||''}</i>${p.l?'':`<b>${p.n}</b>`}</button>`).join('');
+S.innerHTML=F.map((f,i)=>`<img src="img/${f}.webp" alt="Mapa: ${E[i]}" id="w${i}">`).join('')+`<svg id="kol" viewBox="0 0 4000 3800" aria-hidden="true"><path d="M1639 0C1636 24 1628 100 1618 144C1608 188 1598 221 1581 264C1564 307 1541 355 1514 400C1487 445 1452 488 1418 536C1384 584 1350 637 1310 685C1270 733 1221 776 1178 824C1135 872 1093 924 1050 976C1007 1028 957 1091 922 1136C887 1181 866 1211 842 1248C818 1285 795 1323 778 1360C761 1397 750 1432 738 1472C726 1512 715 1555 706 1600C697 1645 690 1694 685 1744C680 1794 683 1794 677 1900C671 2006 656 2252 648 2380C640 2508 635 2556 628 2668C621 2780 613 2951 606 3052C599 3153 593 3215 587 3276C581 3337 580 3367 571 3420C562 3473 550 3545 531 3596C512 3647 478 3690 459 3724C440 3758 426 3787 419 3800"/><path d="M1639 0C1636 24 1628 100 1618 144C1608 188 1598 221 1581 264C1564 307 1541 355 1514 400C1487 445 1452 488 1418 536C1384 584 1350 637 1310 685C1270 733 1221 776 1178 824C1135 872 1093 924 1050 976C1007 1028 957 1091 922 1136C887 1181 866 1211 842 1248C818 1285 795 1323 778 1360C761 1397 750 1432 738 1472C726 1512 715 1555 706 1600C697 1645 690 1694 685 1744C680 1794 683 1794 677 1900C671 2006 656 2252 648 2380C640 2508 635 2556 628 2668C621 2780 613 2951 606 3052C599 3153 593 3215 587 3276C581 3337 580 3367 571 3420C562 3473 550 3545 531 3596C512 3647 478 3690 459 3724C440 3758 426 3787 419 3800"/></svg>`+P.map((p,i)=>`<button class="pk${p.st?' s':p.ph?' f':p.l?' l':''}" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.n}" aria-pressed="false"><i>${p.l||''}</i>${p.l?'':`<b>${p.n}</b>`}</button>`).join('');
 $('stop').innerHTML=E.map((e,i)=>`<button data-e="${i}">${e}</button>`).join('');
-let k=1,tx=0,ty=0,rok=1,wyb=-1,por=false,zx=.5;const pk=[...S.querySelectorAll('.pk')];
-function uloz(){const w=M.clientWidth,h=M.clientHeight,mn=Math.max(w/BW,h/BH);k=Math.min(6,Math.max(mn,k));tx=Math.min(0,Math.max(w-BW*k,tx));ty=Math.min(0,Math.max(h-BH*k,ty));S.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;pk.forEach(b=>b.style.transform=`scale(${1/k})`);M.classList.toggle('dal',k<1.25);zaslona()}
+let kolej=true,k=1,tx=0,ty=0,rok=1,wyb=-1,por=false,zx=.5;const pk=[...S.querySelectorAll('.pk')];
+function uloz(){const w=M.clientWidth,h=M.clientHeight,mn=Math.max(w/BW,h/BH);k=Math.min(6,Math.max(mn,k));tx=Math.min(0,Math.max(w-BW*k,tx));ty=Math.min(0,Math.max(h-BH*k,ty));S.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;pk.forEach(b=>b.style.transform=`scale(${1/k})`);M.classList.toggle('dal',k<.95);zaslona()}
 function zaslona(){const o=$('w3');if(por){const l=(M.clientWidth*zx-tx)/k;o.style.clipPath=`inset(0 0 0 ${l}px)`;$('zas').style.left=zx*100+'%'}else o.style.clipPath=''}
 function epoka(){return Math.round(por?Math.min(rok,2):rok)}
 function rysuj(){const r=por?Math.min(rok,2):rok,e=epoka();F.forEach((f,i)=>{const o=$('w'+i);o.style.opacity=por&&i==3?1:i==0?1:Math.max(0,Math.min(1,r-i+1))});
  $('zl').textContent=E[e];$('zp').hidden=$('zas').hidden=!por;[...$('stop').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==e));$('rok').setAttribute('aria-valuetext',E[e]);
- pk.forEach((b,i)=>{b.hidden=e<P[i].a||e>P[i].b;b.setAttribute('aria-pressed',i==wyb)});if(wyb>=0&&pk[wyb].hidden)wyb=-1;opis(e);zaslona()}
+ $('kol').style.display=kolej&&e?'':'none';$('kol').classList.toggle('dawna',e==3);pk.forEach((b,i)=>{b.hidden=e<P[i].a||e>P[i].b||(P[i].st&&!kolej);b.setAttribute('aria-pressed',i==wyb)});if(wyb>=0&&pk[wyb].hidden)wyb=-1;opis(e);zaslona()}
 let ost='';function opis(e){const z=wyb+'|'+e;if(z==ost)return;ost=z;const p=P[wyb];$('op').innerHTML=p?`<h3>${p.n}</h3><p>${p.t}</p>${p.f?im(p.f)+sm(p.f):''}<button class="g" id="wr">Wróć do opisu mapy</button>`:`<h3>${EO[e][0]}</h3><p>${EO[e][1]}</p><small>Na tej mapie: ${P.filter(q=>e>=q.a&&e<=q.b).length} punktów. Przeciągaj palcem albo myszą, przybliżaj przyciskami.</small>`;const w=$('wr');if(w)w.onclick=()=>{wyb=-1;rysuj()}}
 function zoom(f,x=M.clientWidth/2,y=M.clientHeight/2){const s=k;k*=f;const mn=Math.max(M.clientWidth/BW,M.clientHeight/BH);k=Math.min(6,Math.max(mn,k));tx=x-(x-tx)*k/s;ty=y-(y-ty)*k/s;uloz()}
 function idz(X,Y,s){k=s;tx=M.clientWidth/2-BW*X/100*k;ty=M.clientHeight/2-BH*Y/100*k;uloz()}
@@ -115,11 +118,11 @@ pk.forEach(b=>b.addEventListener('click',e=>{if(e.detail==0)wybierz(+b.dataset.i
 M.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=M.getBoundingClientRect();zoom(Math.exp(-e.deltaY/500),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 $('pl').onclick=()=>zoom(1.5);$('mi').onclick=()=>zoom(1/1.5);
 $('rok').oninput=e=>{rok=+e.target.value;rysuj()};$('rok').onchange=()=>{rok=Math.round(rok);$('rok').value=rok;rysuj()};
-$('stop').onclick=e=>{const v=e.target.dataset.e;if(v!=null){if(v==3&&por)przel();rok=+v;$('rok').value=v;rysuj()}};
+$('stop').onclick=e=>{const v=e.target.dataset.e;if(v!=null){if(v==3&&por)przel();rok=+v;$('rok').value=v;if(v==0&&k<1.6)idz(31.5,57,M.clientWidth<600?1.7:2);rysuj()}};
 function przel(){por=!por;if(por&&rok>2){rok=2;$('rok').value=2}$('rok').max=por?2:3;$('stop').lastChild.hidden=false;$('por').setAttribute('aria-pressed',por);$('por').textContent=por?'Zamknij porównanie':'Porównaj z dziś';rysuj()}
-$('por').onclick=przel;
+$('por').onclick=przel;$('kk').onclick=()=>{kolej=!kolej;$('kk').textContent=kolej?'Ukryj kolej':'Pokaż kolej';rysuj()};
 $('zas').addEventListener('pointerdown',e=>{e.stopPropagation();$('zas').setPointerCapture(e.pointerId)});
 $('zas').addEventListener('pointermove',e=>{if(!$('zas').hasPointerCapture(e.pointerId))return;const r=M.getBoundingClientRect();zx=Math.min(.97,Math.max(.03,(e.clientX-r.left)/r.width));zaslona()});
 $('zas').addEventListener('keydown',e=>{const d={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(d){zx=Math.min(.97,Math.max(.03,zx+d));zaslona();e.preventDefault()}});
-const ro=new ResizeObserver(uloz);ro.observe(M);idz(36,58,M.clientWidth<600?1.5:1.9);rysuj();
+const ro=new ResizeObserver(uloz);ro.observe(M);idz(M.clientWidth<600?34:38,M.clientWidth<600?43:40,M.clientWidth<600?.6:1.2);rysuj();
 }</script></body></html>
