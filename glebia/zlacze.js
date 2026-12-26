@@ -3,7 +3,7 @@ window.ZLACZE = {
  "w1": {
   "foto": [
    {
-    "plik": "kronika/img/dzis-r-start.webp",
+    "plik": "../kronika/img/dzis-r-start.webp",
     "w": 1000,
     "h": 562,
     "tytul": "Przystań w Łupawsku",
@@ -11,7 +11,7 @@ window.ZLACZE = {
     "zrodlo": "Fot. ekajaki.pl"
    },
    {
-    "plik": "kronika/img/dzis-w4-1.webp",
+    "plik": "../kronika/img/dzis-w4-1.webp",
     "w": 1000,
     "h": 562,
     "tytul": "Wyspa kormoranów",
@@ -22,11 +22,11 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r10",
+    "../kronika/#r10",
     "Czytaj cały rozdział"
    ],
    [
-    "kronika/#mapa-2026",
+    "../kronika/#mapa-2026",
     "Zobacz dzisiejszą mapę"
    ]
   ]
@@ -34,7 +34,7 @@ window.ZLACZE = {
  "w2": {
   "foto": [
    {
-    "plik": "kronika/img/gosc-stolowka.webp",
+    "plik": "../kronika/img/gosc-stolowka.webp",
     "w": 565,
     "h": 813,
     "tytul": "Pawilon z salą jadalną",
@@ -42,7 +42,7 @@ window.ZLACZE = {
     "zrodlo": "Zbiór prywatny gości Łupawska"
    },
    {
-    "plik": "kronika/img/gosc-monte-cassino.webp",
+    "plik": "../kronika/img/gosc-monte-cassino.webp",
     "w": 755,
     "h": 517,
     "tytul": "„Monte Cassino”",
@@ -50,7 +50,7 @@ window.ZLACZE = {
     "zrodlo": "Zbiór prywatny gości Łupawska"
    },
    {
-    "plik": "kronika/img/osrodek-foto.webp",
+    "plik": "../kronika/img/osrodek-foto.webp",
     "w": 1500,
     "h": 929,
     "tytul": "Domki nad wodą",
@@ -61,11 +61,11 @@ window.ZLACZE = {
   "uwaga": "Zdjęcia nie mają dat. Pokazują wczasy po wojnie, a rok trzeba jeszcze ustalić.",
   "linki": [
    [
-    "kronika/#r9",
+    "../kronika/#r9",
     "Czytaj cały rozdział"
    ],
    [
-    "kronika/#mapa-porownanie",
+    "../kronika/#mapa-porownanie",
     "Porównaj mapę z 1939 r. i dzisiejszą"
    ]
   ]
@@ -75,11 +75,11 @@ window.ZLACZE = {
   "uwaga": "Z tych lat nie mamy ani jednego datowanego zdjęcia.",
   "linki": [
    [
-    "kronika/#r8",
+    "../kronika/#r8",
     "Czytaj cały rozdział"
    ],
    [
-    "kronika/#mapa-1939",
+    "../kronika/#mapa-1939",
     "Zobacz mapę z 1939 r."
    ]
   ]
@@ -87,7 +87,7 @@ window.ZLACZE = {
  "w4": {
   "foto": [
    {
-    "plik": "kronika/img/film-kleper.webp",
+    "plik": "../kronika/img/film-kleper.webp",
     "w": 944,
     "h": 704,
     "tytul": "Składak pod żaglem, 1928",
@@ -95,7 +95,7 @@ window.ZLACZE = {
     "zrodlo": "Bilder aus Ostpommern, film niemy"
    },
    {
-    "plik": "kronika/img/f-schronisko.webp",
+    "plik": "../kronika/img/f-schronisko.webp",
     "w": 1030,
     "h": 612,
     "tytul": "Szkolna klasa przed schroniskiem",
@@ -103,7 +103,7 @@ window.ZLACZE = {
     "zrodlo": "Fot. Hans Ewan, Bütower Schloß-Kalender 1933"
    },
    {
-    "plik": "kronika/img/poczt-grunenwalde.webp",
+    "plik": "../kronika/img/poczt-grunenwalde.webp",
     "w": 800,
     "h": 502,
     "tytul": "„Pozdrowienia z Grünenwalde”",
@@ -114,11 +114,11 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r7",
+    "../kronika/#r7",
     "Czytaj cały rozdział"
    ],
    [
-    "kronika/#mapa-1939",
+    "../kronika/#mapa-1939",
     "Zobacz mapę z 1939 r."
    ]
   ]
@@ -126,7 +126,7 @@ window.ZLACZE = {
  "w5": {
   "foto": [
    {
-    "plik": "kronika/img/kormoran1925.webp",
+    "plik": "../kronika/img/kormoran1925.webp",
     "w": 1473,
     "h": 1267,
     "tytul": "Kormoran nad jeziorem, 1925",
@@ -134,7 +134,7 @@ window.ZLACZE = {
     "zrodlo": "Mal. R. Feußner, Unser Pommerland, 1925"
    },
    {
-    "plik": "kronika/img/stacja-jerskewitz.webp",
+    "plik": "../kronika/img/stacja-jerskewitz.webp",
     "w": 750,
     "h": 388,
     "tytul": "Stacja Jerskewitz",
@@ -145,11 +145,11 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r6",
+    "../kronika/#r6",
     "Czytaj cały rozdział"
    ],
    [
-    "kronika/#mapa-1939",
+    "../kronika/#mapa-1939",
     "Zobacz mapę z 1939 r."
    ]
   ]
@@ -157,7 +157,7 @@ window.ZLACZE = {
  "w6": {
   "foto": [
    {
-    "plik": "kronika/img/mapa1813.webp",
+    "plik": "../kronika/img/mapa1813.webp",
     "w": 1100,
     "h": 1089,
     "tytul": "Okolica na mapie z Weimaru, ok. 1813",
@@ -168,11 +168,11 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r5",
+    "../kronika/#r5",
     "Czytaj cały rozdział"
    ],
    [
-    "kronika/#mapa-1837",
+    "../kronika/#mapa-1837",
     "Zobacz mapę z 1837 r."
    ]
   ]
@@ -180,7 +180,7 @@ window.ZLACZE = {
  "w7": {
   "foto": [
    {
-    "plik": "kronika/img/jassen1780.webp",
+    "plik": "../kronika/img/jassen1780.webp",
     "w": 1053,
     "h": 1100,
     "tytul": "Sąsiedni Jasień, ok. 1780",
@@ -191,7 +191,7 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r4",
+    "../kronika/#r4",
     "Czytaj cały rozdział"
    ]
   ]
@@ -199,7 +199,7 @@ window.ZLACZE = {
  "w8": {
   "foto": [
    {
-    "plik": "kronika/img/lubinus.webp",
+    "plik": "../kronika/img/lubinus.webp",
     "w": 662,
     "h": 461,
     "tytul": "Mapa Lubinusa, 1618",
@@ -210,7 +210,7 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r3",
+    "../kronika/#r3",
     "Czytaj cały rozdział"
    ]
   ]
@@ -220,7 +220,7 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r2",
+    "../kronika/#r2",
     "Czytaj cały rozdział"
    ]
   ]
@@ -230,7 +230,7 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r1",
+    "../kronika/#r1",
     "Czytaj cały rozdział"
    ]
   ]
@@ -240,7 +240,7 @@ window.ZLACZE = {
   "uwaga": "",
   "linki": [
    [
-    "kronika/#r1",
+    "../kronika/#r1",
     "Czytaj cały rozdział"
    ]
   ]

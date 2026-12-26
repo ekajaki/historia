@@ -1,5 +1,5 @@
-# Głębia czasu – dzieje Łupawska
+# Historia Łupawska
 
-https://historia.lupawsko.com – animowana opowieść o dziejach wsi Łupawsko i Jeziora Jasień: głębokość to czas, przejrzystość wody to pewność źródeł.
+https://historia.lupawsko.com/: dzieje wsi Łupawsko i Jeziora Jasień (wprowadzenie, Głębia czasu, Kronika z mapami i galerią).
 
-**Nie edytuj plików ręcznie.** Źródło prawdy: repo `ekajaki/ekajaki-cowork`, katalog `wiedza/kronika-lupawska/strona/`. Wydanie składa skrypt `wydanie.py` z tego katalogu (wątek R-491).
+**Nie edytuj plików ręcznie.** Źródło prawdy: repo `ekajaki/ekajaki-cowork`, katalog `wiedza/kronika-lupawska/`. Wydanie składa `calosc/zbuduj.py <katalog> --www` (wątek R-491).

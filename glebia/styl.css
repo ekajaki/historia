@@ -28,7 +28,7 @@ html:has(dialog[open]) { overflow: hidden; }
 body {
   margin: 0; background: var(--dno); color: var(--kosc);
   font-family: var(--tekst); font-size: 1.08rem; line-height: 1.62;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
 #woda { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
 header, main, .dno { position: relative; z-index: 1; }
@@ -221,10 +221,6 @@ a { color: inherit; }
 
 /* ---------- wąskie ekrany ---------- */
 /* ---------- połączenie z kroniką i mapami ---------- */
-.menu { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: -.7rem 0 1.2rem; font-family: var(--przyrzad); font-size: .86rem; }
-.menu a { line-height: 44px; text-decoration: none; }
-.menu a:hover, .menu a[aria-current] { text-decoration: underline 2px; text-underline-offset: .45em; }
-.dno .menu { margin: 1.2rem 0 0; }
 .fotki { display: flex; flex-wrap: wrap; gap: 14px 10px; margin-top: 1.7rem; }
 .fotka { padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; font: inherit; min-width: 0; display: flex; flex-direction: column; gap: .4rem; }
 .fotka img { width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: 0 6px 26px rgba(0, 0, 0, .4); transition: filter .4s ease; filter: sepia(.12) brightness(.88); }
@@ -246,7 +242,7 @@ a { color: inherit; }
 }
 @media (max-width: 1080px) {
   /* przyrząd jako pasek u góry: nie zasłania tekstu */
-  .przyrzad { top: 0; right: 0; left: 0; transform: none; width: auto; border-radius: 0; border-width: 0 0 1px; padding: 8px var(--bok) 8px; display: block; }
+  .przyrzad { top: var(--belka, 0px); right: 0; left: 0; transform: none; width: auto; border-radius: 0; border-width: 0 0 1px; padding: 8px var(--bok) 8px; display: block; }
   .skala, .mapka { display: none; }
   .odczyty { grid-template-columns: repeat(4, auto); justify-content: space-between; align-items: end; gap: 10px; }
   .odczyt:nth-child(3) .etykieta { font-size: 0; }
@@ -256,7 +252,7 @@ a { color: inherit; }
   .zasady { grid-template-columns: 1fr; gap: 10px; }
   .warstwa { scroll-margin-top: 56px; }
   /* cienki głębokościomierz przy prawej krawędzi */
-  .pion { display: block; position: fixed; z-index: 4; right: 5px; top: 74px; bottom: 26px; width: 2px; background: var(--linia); opacity: 0; transition: opacity .4s ease; }
+  .pion { display: block; position: fixed; z-index: 4; right: 5px; top: 128px; bottom: 26px; width: 2px; background: var(--linia); opacity: 0; transition: opacity .4s ease; }
   .pion.widoczny { opacity: 1; }
   .pion span { position: absolute; left: -4px; width: 10px; height: 10px; margin-top: -5px; rotate: 45deg; background: var(--lampa); box-shadow: 0 0 10px rgba(255, 196, 92, .7); }
 }
